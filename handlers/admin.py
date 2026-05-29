@@ -15,7 +15,7 @@ router = Router()
 
 
 @router.message(Command('broadcast'), F.from_user.id == ADMIN_ID)
-async def start(message: Message, state: FSMContext):
+async def broadcast(message: Message, state: FSMContext):
     await message.answer('Enter the text for the mass mailing to all users:')
     await state.set_state(BroadcastStates.text)
 

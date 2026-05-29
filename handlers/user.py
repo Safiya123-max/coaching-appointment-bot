@@ -5,7 +5,7 @@ from aiogram.types import Message, FSInputFile
 router = Router()
 
 @router.message(F.text == 'ℹ️ About the Coach')
-async def start(message: Message):
+async def info(message: Message):
     photo = FSInputFile("files/coach.jpg")
     caption = (
         '👤 <b>About the Coach: Courtney Burton</b>\n'
@@ -24,7 +24,7 @@ async def start(message: Message):
     )
 
 @router.message(F.text == '❓ Button: FAQ')
-async def start(message: Message):
+async def button(message: Message):
     text = (
         "🔍 <b>FAQ — Quick Overview:</b>\n\n"
         "<b>• What format are the sessions held in?</b>\n"

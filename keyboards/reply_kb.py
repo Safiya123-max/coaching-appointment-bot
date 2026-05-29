@@ -1,14 +1,17 @@
-from aiogram import Router
+from os import getenv 
+from dotenv import load_dotenv
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
-  
 
-router = Router()
+
+load_dotenv() 
+URL = getenv("URL_CALENDLY")
+  
 
 def main_reply():
    keyboard = ReplyKeyboardMarkup(
      keyboard = [
     [KeyboardButton(text='📅 Book Now (Free)', 
-    web_app=WebAppInfo(url="https://calendly.com/rafalskayasafiya/30min"))],
+    web_app=WebAppInfo(url=URL))],
     [KeyboardButton(text='ℹ️ About the Coach'), 
      KeyboardButton(text='❓ Button: FAQ')]
 ], 
